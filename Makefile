@@ -2,10 +2,14 @@ ODIR=obj
 SDIR=src
 
 CC=gcc
-CFLAGS=-I$(SDIR) -g
-DEPS=
+CFLAGS=-I$(SDIR) -g -O2 -Wall -Wextra -std=c11
 
-$(ODIR)/%.o: $(SDIR)/%.c $(DEPS)
+all: xor
+
+$(ODIR):
+	mkdir -p $(ODIR)
+
+$(ODIR)/%.o: $(SDIR)/%.c | $(ODIR)
 	$(CC) -c -o $@ $< $(CFLAGS)
 
 xor: $(ODIR)/xor.o
@@ -14,5 +18,6 @@ xor: $(ODIR)/xor.o
 xors: $(ODIR)/xor.o
 	$(CC) -o $@ $^ $(CFLAGS) -static
 
+.PHONY: all clean
 clean:
-		rm -f $(ODIR)/*.o *~ core.
+	rm -rf $(ODIR) xor xors *~ core
