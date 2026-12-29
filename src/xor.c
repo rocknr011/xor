@@ -59,6 +59,11 @@ int main(int argc, char **argv)
         {0, 0, 0, 0}
     };
 
+    if (argc == 1) {
+        fprintf(stderr, "%s", usage);
+        return EXIT_FAILURE;
+    }
+
     int c;
     while ((c = getopt_long(argc, argv, "hi:o:k:",
                             long_options, NULL)) != -1) {
