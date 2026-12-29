@@ -59,11 +59,6 @@ int main(int argc, char **argv)
         {0, 0, 0, 0}
     };
 
-    if (argc == 1) {
-        fprintf(stderr, "%s", usage);
-        return EXIT_FAILURE;
-    }
-
     int c;
     while ((c = getopt_long(argc, argv, "hi:o:k:",
                             long_options, NULL)) != -1) {
@@ -83,8 +78,8 @@ int main(int argc, char **argv)
     key = getenv(ENVIRONMENT_KEY_VAR);
     if (key == NULL) {
         if (kfn == NULL) {
-            fprintf(stderr, "Key %s not found and no key file specified\n",
-                    ENVIRONMENT_KEY_VAR);
+            fprintf(stderr, "Key %s not found and no key file specified\n%s",
+                    ENVIRONMENT_KEY_VAR, usage);
             return 1;
         }
         if (get_key_from_file(kfn, key_buf, sizeof(key_buf)) == NULL) {
