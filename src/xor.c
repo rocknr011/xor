@@ -47,7 +47,7 @@ int main(int argc, char **argv)
     const char *usage =
         "Usage: xor [options]\n\n"
         "  -h, --help       Show help message and quit.\n"
-        "  -i, --in-file    Specify source file.\n"
+        "  -i, --in-file    Specify source file ('-' for stdin).\n"
         "  -o, --out-file   Specify output file.\n"
         "  -k, --key-file   Specify file containing XOR key.\n\n";
 
@@ -94,9 +94,11 @@ int main(int argc, char **argv)
         return 1;
     }
 
+    int input_from_stdin = (ifn == NULL || strcmp(ifn, "-") == 0);
+
     /* Refuse in-place processing: opening the same file for writing would
        truncate the input. This also prevents a deadlock on FIFOs. */
-    if (ifn != NULL && ofn != NULL) {
+    if (!input_from_stdin && ofn != NULL) {
         struct stat si, so;
         if (stat(ifn, &si) == 0 && stat(ofn, &so) == 0 &&
             si.st_dev == so.st_dev && si.st_ino == so.st_ino) {
@@ -105,7 +107,7 @@ int main(int argc, char **argv)
         }
     }
 
-    if (ifn != NULL) {
+    if (!input_from_stdin) {
         fi = fopen(ifn, "rb");
         if (fi == NULL) {
             fprintf(stderr, "Unable to open input file '%s': %s\n",
